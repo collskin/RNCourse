@@ -1,56 +1,61 @@
-# Welcome to your Expo app 👋
+# Match the Deck
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A memory matching game built with [Expo](https://expo.dev) (SDK 57) and [Expo Router](https://docs.expo.dev/router/introduction/). Flip two cards at a time, remember what you saw, and clear the table.
 
-## Get started
+Pick a difficulty on the home screen:
 
-1. Install dependencies
+| Mode   | Grid  | Preview |
+| ------ | ----- | ------- |
+| Easy   | 3×4   | 2s      |
+| Medium | 4×4   | 1.5s    |
+| Hard   | 4×6   | 1s      |
 
-   ```bash
-   npm install
-   ```
+Score comes from matches, combo streaks, and leftover time. Misses cost points.
 
-2. Start the app
+## Prerequisites
 
-   ```bash
-   npx expo start
-   ```
+- [Node.js](https://nodejs.org/) 20 or later
+- npm (comes with Node)
+- A phone with [Expo Go](https://expo.dev/go), or an iOS Simulator / Android Emulator
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+git clone https://github.com/collskin/RNCourse.git
+cd RNCourse
+npm install
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+That starts the Expo dev server. From the terminal (or the QR code in the terminal):
 
-### Other setup steps
+- **Phone** — install Expo Go, then scan the QR code
+- **iOS Simulator** — press `i` (macOS with Xcode)
+- **Android Emulator** — press `a` (Android Studio emulator running)
+- **Web** — press `w`, or run `npm run web`
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Native builds (optional)
 
-## Learn more
+`npm start` is enough for Expo Go. To compile native iOS or Android apps locally:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run ios      # requires Xcode
+npm run android  # requires Android Studio
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project layout
 
-## Join the community
+```
+src/
+  app/           # screens (file-based routing)
+  components/    # board, cards, score bar, result modal
+  constants/     # levels and theme
+  hooks/         # game state
+  utils/         # deck builder
+```
 
-Join our community of developers creating universal apps.
+Edit files under `src/` and the app reloads automatically.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## License
+
+MIT (see [LICENSE](LICENSE)).
